@@ -6,7 +6,7 @@ const person = {
 	get name() {
 		return `${this.firstName} ${this.lastName}`;
 	},
-	role: "Software Engineer, Product Strategist & Cognitive Scientist",
+	role: "Cognitive Scientist | Engineer | Author",
 	avatar: "/images/Danii-Oliver-AI-Consultant.png",
 	location: "America/New York/Texas", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
 	languages: ["LLMOps", "AI", "Strategy", "Leadership", "Product Innovation"], // optional: Leave the array empty if you don't want to display languages
@@ -34,7 +34,7 @@ const social = [
 	{
 		name: "Company",
 		icon: "flame",
-		link: "https://chivaapp.com",
+		link: "https://choosechiva.com",
 	},
 	{
 		name: "Email",
@@ -47,16 +47,13 @@ const home = {
 	label: "Home",
 	title: `${person.name}'s Bio`,
 	description: `Demonstrating leadership in ${person.role} Leadership.`,
-	headline: <>Software Engineer | Product Strategist | Cognitive Scientist</>,
+	headline: <>Cognitive Scientist | Engineer | Author</>,
 	subline: (
 		<>
-			Software Engineer and strategist building product ventures at the intersection
-			of engineering, cognition, and market readiness.
-			Applying systems theory to build solutions that scale.
-			Proven client ideas in real markets by bootstrapping them to
-			45% YOY growth with national recognition. Main strength is being
-			fluent across industries and audiences, bridging departmental silos,
-			breaking down complexity, and turning ideas into scalable systems.
+			My work explores human cognition, natural learning, agency and the systems through which we experience and navigate life. Drawing from philosophy, anthropology, linguistics, neuroscience and software engineering, I examine how humans learn, adapt, create and exercise autonomy.
+			<br />
+			Through research, authorship, engineering and the development of methodologies, I translate these explorations into practical systems, technologies and experiences that support human development.
+
 		</>
 	),
 };
