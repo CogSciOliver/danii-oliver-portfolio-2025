@@ -1,40 +1,49 @@
-import { getPosts } from '@/app/utils/utils'
-import { baseURL, routes as routesConfig } from '@/app/resources'
-import { routing } from '@/i18n/routing'
+import { existsSync } from "fs";
+import { join } from "path";
+import { getPosts } from "@/app/utils/utils";
+import { siteOrigin, routes as routesConfig, protectedRoutes } from "@/app/resources";
+import { routing } from "@/i18n/routing";
 
 export default async function sitemap() {
-    const locales = routing.locales;
-    const includeLocalePrefix = locales.length > 1;
+  const activeRoutes = Object.entries(routesConfig)
+    .filter(([, enabled]) => enabled)
+    .map(([route]) => route);
+  const privateRoutes = new Set(
+    Object.entries(protectedRoutes)
+      .filter(([, enabled]) => enabled)
+      .map(([route]) => route)
+  );
 
-    let casestudies = locales.flatMap((locale) => 
-        getPosts(['src', 'app', '[locale]', 'casestudies', 'posts', locale]).map((post) => ({
-            url: `${baseURL}${includeLocalePrefix ? `/${locale}` : ''}/casestudies/${post.slug}`,
-            lastModified: post.metadata.publishedAt,
-        }))
-    );
+  const sections = [
+    { route: "/casestudies", directory: "posts" },
+    { route: "/ventures", directory: "endeavors" },
+    { route: "/work", directory: "projects" },
+  ];
 
-    let ventures = locales.flatMap((locale) => 
-        getPosts(['src', 'app', '[locale]', 'ventures', 'endeavors', locale]).map((post) => ({
-            url: `${baseURL}${includeLocalePrefix ? `/${locale}` : ''}/ventures/${post.slug}`,
-            lastModified: post.metadata.publishedAt,
-        }))
-    );
+  return routing.locales.flatMap((locale) => {
+    const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
+    const pageUrl = (route: string) =>
+      `${siteOrigin}${prefix}${route === "/" ? "" : route}`;
 
-    let works = locales.flatMap((locale) => 
-        getPosts(['src', 'app', '[locale]', 'work', 'projects', locale]).map((post) => ({
-            url: `${baseURL}${includeLocalePrefix ? `/${locale}` : ''}/work/${post.slug}`,
-            lastModified: post.metadata.publishedAt,
-        }))
-    );
+    const pages = activeRoutes
+      .filter((route) => !privateRoutes.has(route))
+      .map((route) => ({ url: pageUrl(route) }));
 
-    const activeRoutes = Object.keys(routesConfig).filter((route) => routesConfig[route]);
+    const posts = sections.flatMap(({ route, directory }) => {
+      if (!activeRoutes.includes(route)) return [];
+      const segments = ["src", "app", "[locale]", route.slice(1), directory, locale];
+      if (!existsSync(join(process.cwd(), ...segments))) return [];
 
-    let routes = locales.flatMap((locale)=> 
-        activeRoutes.map((route) => ({
-            url: `${baseURL}${includeLocalePrefix ? `/${locale}` : ''}${route !== '/' ? route : ''}`,
-            lastModified: new Date().toISOString().split('T')[0],
-        }))
-    );
+      return getPosts(segments)
+        .filter((post) => !privateRoutes.has(`${route}/${post.slug}`))
+        .map((post) => ({
+          url: pageUrl(`${route}/${post.slug}`),
+          ...(post.metadata.publishedAt && !Number.isNaN(Date.parse(post.metadata.publishedAt))
+            ? { lastModified: post.metadata.publishedAt }
+            : {}),
+        }));
+    });
 
-    return [...routes, ...casestudies, ...ventures, ...works]
+    return [...pages, ...posts];
+  });
 }

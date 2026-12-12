@@ -1,7 +1,11 @@
+import { getPosts } from "@/app/utils/utils";
+import JsonLd from "@/components/JsonLd";
+import { createGraph, entityIds, personEntity, ref, websiteEntity } from "@/app/resources/structuredData";
+import { canonicalUrl } from "@/app/resources/pageStructuredData";
 import { Flex, Heading } from '@/once-ui/components';
 import { Mailchimp } from '@/components';
 import { Posts } from '@/components/casestudies/Posts';
-import { baseURL, renderContent } from '@/app/resources'
+import { siteOrigin, renderContent } from '@/app/resources'
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 
@@ -9,21 +13,23 @@ export async function generateMetadata(
 	{params: {locale}}: { params: { locale: string }}
 ) {
 
+	unstable_setRequestLocale(locale);
 	const t = await getTranslations();
 	const { casestudies } = renderContent(t);
 
 	const title = casestudies.title;
 	const description = casestudies.description;
-	const ogImage = `https://${baseURL}/og?title=${encodeURIComponent(title)}`;
+	const ogImage = `${siteOrigin}/og?title=${encodeURIComponent(title)}`;
 
 	return {
+		alternates: { canonical: canonicalUrl(locale, "/casestudies") },
 		title,
 		description,
 		openGraph: {
 			title,
 			description,
 			type: 'website',
-			url: `https://${baseURL}/${locale}/casestudies`,
+			url: canonicalUrl(locale, "/casestudies"),
 			images: [
 				{
 					url: ogImage,
@@ -46,33 +52,28 @@ export default function CaseStudies(
 	unstable_setRequestLocale(locale);
 
 	const t = useTranslations();
-	const { person, casestudies, newsletter } = renderContent(t);
+	const { casestudies, newsletter } = renderContent(t);
+    const allProjects = getPosts(["src", "app", "[locale]", "casestudies", "posts", locale]);
     return (
         <Flex
 			fillWidth maxWidth="s"
 			direction="column">
-            <script
-				type="application/ld+json"
-				suppressHydrationWarning
-				dangerouslySetInnerHTML={{
-					__html: JSON.stringify({
-						'@context': 'https://schema.org',
-						'@type': 'Blog',
-						headline: casestudies.title,
-						description: casestudies.description,
-						url: `https://${baseURL}/casestudies`,
-						image: `${baseURL}/og?title=${encodeURIComponent(casestudies.title)}`,
-						author: {
-							'@type': 'Person',
-							name: person.name,
-                            image: {
-								'@type': 'ImageObject',
-								url: `${baseURL}${person.avatar}`,
-							},
-						},
-					}),
-				}}
-			/>
+            <JsonLd data={createGraph(personEntity, websiteEntity, {
+                "@type": "CollectionPage",
+                "@id": `${canonicalUrl(locale, "/casestudies")}#webpage`,
+                name: casestudies.title,
+                description: casestudies.description,
+                url: canonicalUrl(locale, "/casestudies"),
+                inLanguage: locale,
+                isPartOf: ref(entityIds.website),
+                publisher: ref(entityIds.person),
+                hasPart: allProjects.map((post) => ({
+                    "@type": "WebPage",
+                    "@id": `${canonicalUrl(locale, `/casestudies/${post.slug}`)}#webpage`,
+                    name: post.metadata.title,
+                    url: canonicalUrl(locale, `/casestudies/${post.slug}`),
+                })),
+            })} />
             <Heading
                 marginBottom="l"
                 variant="display-strong-s">

@@ -1,294 +1,113 @@
-import { InlineCode } from "@/once-ui/components";
+import {
+  person as basePerson,
+  social,
+  newsletter as baseNewsletter,
+  home as baseHome,
+  about as baseAbout,
+  casestudies as baseCaseStudies,
+  work as baseWork,
+  ventures as baseVentures,
+  gallery as baseGallery,
+} from "./content";
 
-const createI18nContent = (t) => {
-	const person = {
-		firstName: "Danii",
-		lastName: "Oliver",
-		get name() {
-			return `${this.firstName} ${this.lastName}`;
-		},
-		role: t("person.role"),
-		avatar: "/images/avatar.jpg",
-		location: "America/New_York", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-		languages: ["English", "Baby ASL"], // optional: Leave the array empty if you don't want to display languages
-	};
+// Localize presentation, not identity. Missing translations use the
+// authoritative English content. Translation keys are stable per record.
+export function createI18nContent(t) {
+  const text = (key, fallback, values) =>
+    t.has(key) ? t(key, values) : fallback;
 
-	const newsletter = {
-		display: true,
-		title: <>{t("newsletter.title", { firstName: person.firstName })}</>,
-		description: <>{t("newsletter.description")}</>,
-	};
+  const person = {
+    ...basePerson,
+    role: text("person.role", basePerson.role),
+  };
+  const values = { name: person.name, role: person.role };
 
-	const social = [
-		// Links are automatically displayed.
-		// Import new icons in /once-ui/icons.ts
-		{
-			name: "GitHub",
-			icon: "github",
-			link: "https://github.com/CogSciOliver",
-		},
-		{
-			name: "LinkedIn",
-			icon: "linkedin",
-			link: "https://www.linkedin.com/in/daniioliver",
-		},
-		{
-			name: "Company",
-			icon: "flame",
-			link: "https://www.chivaapp.com/",
-		},
-		{
-			name: "Email",
-			icon: "email",
-			link: "mailto:productdesign@daniioliver.com",
-		},
-	];
+  const localizedImages = (images = []) => images.map((image) => ({
+    ...image,
+    alt: text(`images.${image.src.replace(/[^a-zA-Z0-9]/g, "_")}`, image.alt),
+  }));
 
-	const home = {
-		label: t("home.label"),
-		title: t("home.title", { name: person.name }),
-		description: t("home.description", { role: person.role }),
-		headline: <>{t("home.headline")}</>,
-		subline: <>{t("home.subline")}</>,
-	};
+  const page = (key, base) => ({
+    ...base,
+    label: text(`${key}.label`, base.label),
+    title: text(`${key}.pageTitle`, base.title, values),
+    description: text(`${key}.description`, base.description, values),
+  });
 
-	const about = {
-		label: t("about.label"),
-		title: t("about.title"),
-		description: t("about.description", {
-			name: person.name,
-			role: person.role,
-			location: person.location,
-		}),
-		tableOfContent: {
-			display: true,
-			subItems: true,
-		},
-		avatar: {
-			display: true,
-		},
-		calendar: {
-			display: true,
-			link: "https://cal.com",
-		},
-		intro: {
-			display: true,
-			title: t("about.intro.title"),
-			description: <>{t("about.intro.description")}</>,
-		},
-		work: {
-			display: true, // set to false to hide this section
-			title: t("about.work.title"),
-			experiences: [
-				{
-					company: "FLY",
-					timeframe: t("about.work.experiences.FLY.timeframe"),
-					role: t("about.work.experiences.FLY.role"),
-					achievements: t(
-						"about.work.experiences.FLY.achievements",
-					).split(";"),
-					images: [
-						// optional: leave the array empty if you don't want to display images
-						{
-							src: "/images/projects/project-01/cover-01.jpg",
-							alt: "Once UI Project",
-							width: 16,
-							height: 9,
-						},
-					],
-				},
-				{
-					company: "Creativ3",
-					timeframe: t("about.work.experiences.Creativ3.timeframe"),
-					role: t("about.work.experiences.Creativ3.role"),
-					achievements: t(
-						"about.work.experiences.Creativ3.achievements",
-					).split(";"),
-					images: [],
-				},
-			],
-		},
-		studies: {
-			display: true, // set to false to hide this section
-			title: "Studies",
-			institutions: [
-				{
-					name: "University of Jakarta",
-					description: (
-						<>
-							{t(
-								`about.studies.institutions.University of Jakarta.description`,
-							)}
-						</>
-					),
-				},
-				{
-					name: "Build the Future",
-					description: (
-						<>
-							{t(
-								"about.studies.institutions.Build the Future.description",
-							)}
-						</>
-					),
-				},
-			],
-		},
-		technical: {
-			display: true, // set to false to hide this section
-			title: t("about.technical.title"),
-			skills: [
-				{
-					title: "Figma",
-					description: (
-						<>{t("about.technical.skills.Figma.description")}</>
-					),
-					images: [
-						{
-							src: "/images/projects/project-01/cover-02.jpg",
-							alt: "Project image",
-							width: 16,
-							height: 9,
-						},
-						{
-							src: "/images/projects/project-01/cover-03.jpg",
-							alt: "Project image",
-							width: 16,
-							height: 9,
-						},
-					],
-				},
-				{
-					title: "Next.js",
-					description: (
-						<>{t("about.technical.skills.Nextjs.description")}</>
-					), // "." not accepted in next-intl namespace
-					images: [
-						{
-							src: "/images/projects/project-01/cover-04.jpg",
-							alt: "Project image",
-							width: 16,
-							height: 9,
-						},
-					],
-				},
-			],
-		},
-	};
+  const home = {
+    ...page("home", baseHome),
+    headline: text("home.headline", baseHome.headline, values),
+    subline: text("home.subline", baseHome.subline, values),
+  };
 
-	const casestudies = {
-		label: t("casestudies.label"),
-		title: t("casestudies.title"),
-		description: t("casestudies.description", { name: person.name }),
-		// Create new case study posts by adding a new .mdx file to app/casestudies/posts
-		// All posts will be listed on the /casestudies route
-	};
+  const about = {
+    ...page("about", baseAbout),
+    intro: {
+      ...baseAbout.intro,
+      title: text("about.intro.title", baseAbout.intro.title),
+      description: text("about.intro.description", baseAbout.intro.description, values),
+    },
+    work: {
+      ...baseAbout.work,
+      title: text("about.work.title", baseAbout.work.title),
+      experiences: baseAbout.work.experiences.map((experience) => {
+        const key = `about.work.experiences.${experience.translationKey}`;
+        return {
+          ...experience,
+          role: text(`${key}.role`, experience.role),
+          timeframe: text(`${key}.timeframe`, experience.timeframe),
+          // Keep achievement keys aligned with the source order.
+          achievements: experience.achievements.map((item, index) =>
+            text(`${key}.achievement${index + 1}`, item)
+          ),
+          images: localizedImages(experience.images),
+        };
+      }),
+    },
+    studies: {
+      ...baseAbout.studies,
+      title: text("about.studies.title", baseAbout.studies.title),
+      institutions: baseAbout.studies.institutions.map((institution) => ({
+        ...institution,
+        description: text(
+          `about.studies.institutions.${institution.translationKey}.description`,
+          institution.description
+        ),
+      })),
+    },
+    technical: {
+      ...baseAbout.technical,
+      title: text("about.technical.title", baseAbout.technical.title),
+      skills: baseAbout.technical.skills.map((skill) => {
+        const key = `about.technical.skills.${skill.translationKey}`;
+        return {
+          ...skill,
+          title: text(`${key}.title`, skill.title),
+          description: text(`${key}.description`, skill.description),
+          images: localizedImages(skill.images),
+        };
+      }),
+    },
+  };
 
-	const ventures = {
-		label: "Ventures",
-		title: "Venture Journey pain points, action and successes",
-		description: `Read about ${person.name}'s venture journeys`,
-		// Create new venture posts by adding a new .mdx file to app/ventures/endeavors
-		// All posts will be listed on the /ventures route
-	};
-
-	const work = {
-		label: t("work.label"),
-		title: t("work.title"),
-		description: t("work.description", { name: person.name }),
-		// Create new project pages by adding a new .mdx file to app/work/projects
-		// All projects will be listed on the /home and /work routes
-	};
-
-	const gallery = {
-		label: t("gallery.label"),
-		title: t("gallery.title"),
-		description: t("gallery.description", { name: person.name }),
-		// Images from https://pexels.com
-		images: [
-			{
-				src: "/images/gallery/img-01.jpg",
-				alt: "image",
-				orientation: "vertical",
-			},
-			{
-				src: "/images/gallery/img-02.jpg",
-				alt: "image",
-				orientation: "horizontal",
-			},
-			{
-				src: "/images/gallery/img-03.jpg",
-				alt: "image",
-				orientation: "vertical",
-			},
-			{
-				src: "/images/gallery/img-04.jpg",
-				alt: "image",
-				orientation: "horizontal",
-			},
-			{
-				src: "/images/gallery/img-05.jpg",
-				alt: "image",
-				orientation: "horizontal",
-			},
-			{
-				src: "/images/gallery/img-06.jpg",
-				alt: "image",
-				orientation: "vertical",
-			},
-			{
-				src: "/images/gallery/img-07.jpg",
-				alt: "image",
-				orientation: "horizontal",
-			},
-			{
-				src: "/images/gallery/img-08.jpg",
-				alt: "image",
-				orientation: "vertical",
-			},
-			{
-				src: "/images/gallery/img-09.jpg",
-				alt: "image",
-				orientation: "horizontal",
-			},
-			{
-				src: "/images/gallery/img-10.jpg",
-				alt: "image",
-				orientation: "horizontal",
-			},
-			{
-				src: "/images/gallery/img-11.jpg",
-				alt: "image",
-				orientation: "vertical",
-			},
-			{
-				src: "/images/gallery/img-12.jpg",
-				alt: "image",
-				orientation: "horizontal",
-			},
-			{
-				src: "/images/gallery/img-13.jpg",
-				alt: "image",
-				orientation: "horizontal",
-			},
-			{
-				src: "/images/gallery/img-14.jpg",
-				alt: "image",
-				orientation: "horizontal",
-			},
-		],
-	};
-	return {
-		person,
-		social,
-		newsletter,
-		home,
-		about,
-		casestudies,
-		work,
-		ventures,
-		gallery,
-	};
-};
-
-export { createI18nContent };
+  return {
+    person,
+    social,
+    newsletter: {
+      ...baseNewsletter,
+      title: text("newsletter.title", baseNewsletter.title, {
+        firstName: person.firstName,
+      }),
+      description: text("newsletter.description", baseNewsletter.description),
+    },
+    home,
+    about,
+    casestudies: page("casestudies", baseCaseStudies),
+    work: page("work", baseWork),
+    ventures: page("ventures", baseVentures),
+    gallery: {
+      ...page("gallery", baseGallery),
+      images: localizedImages(baseGallery.images),
+    },
+  };
+}

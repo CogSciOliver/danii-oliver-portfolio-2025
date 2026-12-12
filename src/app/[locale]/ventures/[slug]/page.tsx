@@ -1,10 +1,13 @@
+import JsonLd from "@/components/JsonLd";
+import { createGraph, entityIds, personEntity, ref, websiteEntity } from "@/app/resources/structuredData";
+import { canonicalUrl, articleImage, articleEntity, articleSubjects } from "@/app/resources/pageStructuredData";
 import ScrollToHash from "@/components/ScrollToHash";
 import { notFound } from "next/navigation";
 import { CustomMDX } from "@/components/mdx";
 import { getPosts } from "@/app/utils/utils";
 import { Avatar, Button, Flex, Heading, Text } from "@/once-ui/components";
 
-import { baseURL, renderContent } from "@/app/resources";
+import { renderContent } from "@/app/resources";
 import { unstable_setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -64,11 +67,10 @@ export function generateMetadata({ params: { slug, locale } }: VenturesParams) {
 		summary: description,
 		image,
 	} = post.metadata;
-	let ogImage = image
-		? `https://${baseURL}${image}`
-		: `https://${baseURL}/og?title=${title}`;
+	const ogImage = articleImage(title, image || post.metadata.images[0]);
 
 	return {
+		alternates: { canonical: canonicalUrl(locale, `/ventures/${post.slug}`) },
 		title,
 		description,
 		openGraph: {
@@ -76,7 +78,7 @@ export function generateMetadata({ params: { slug, locale } }: VenturesParams) {
 			description,
 			type: "article",
 			publishedTime,
-			url: `https://${baseURL}/${locale}/ventures/${post.slug}`,
+			url: canonicalUrl(locale, `/ventures/${post.slug}`),
 			images: [
 				{
 					url: ogImage,
@@ -109,6 +111,9 @@ export default function Ventures({ params }: VenturesParams) {
 
 	const t = useTranslations();
 	const { person } = renderContent(t);
+	const related = articleSubjects("ventures", post.slug);
+	const article = articleEntity(params.locale, "ventures", post, related);
+	const url = canonicalUrl(params.locale, `/ventures/${post.slug}`);
 
 	return (
 		<Flex
@@ -118,28 +123,16 @@ export default function Ventures({ params }: VenturesParams) {
 			direction="column"
 			gap="m"
 		>
-			<script
-				type="application/ld+json"
-				suppressHydrationWarning
-				dangerouslySetInnerHTML={{
-					__html: JSON.stringify({
-						"@context": "https://schema.org",
-						"@type": "BlogPosting",
-						headline: post.metadata.title,
-						datePublished: post.metadata.publishedAt,
-						dateModified: post.metadata.publishedAt,
-						description: post.metadata.summary,
-						image: post.metadata.image
-							? `https://${baseURL}${post.metadata.image}`
-							: `https://${baseURL}/og?title=${post.metadata.title}`,
-						url: `https://${baseURL}/${params.locale}/ventures/${post.slug}`,
-						author: {
-							"@type": "Person",
-							name: person.name,
-						},
-					}),
-				}}
-			/>
+			<JsonLd data={createGraph(personEntity, websiteEntity, ...related, article, {
+                "@type": "WebPage",
+                "@id": `${url}#webpage`,
+                name: post.metadata.title,
+                description: post.metadata.summary,
+                url,
+                inLanguage: params.locale,
+                isPartOf: ref(entityIds.website),
+                mainEntity: ref(article["@id"]),
+            })} />
 			<Button
 				href={`/${params.locale}/ventures`}
 				variant="tertiary"
@@ -163,7 +156,7 @@ export default function Ventures({ params }: VenturesParams) {
 					variant="body-default-s"
 					onBackground="neutral-weak"
 				>
-					{formatDate(post.metadata.publishedAt)}
+					{person.name} · {formatDate(post.metadata.publishedAt)}
 				</Text>
 			</Flex>
 			<Flex
@@ -171,7 +164,10 @@ export default function Ventures({ params }: VenturesParams) {
 				direction="column"
 				fillWidth
 			>
-				<CustomMDX source={post.content} />
+				{related.length > 0 && (
+                  <Text variant="body-default-s">Subject: {related.map((entity) => entity.name).join(", ")}</Text>
+                )}
+                <CustomMDX source={post.content} />
 			</Flex>
 			<ScrollToHash />
 		</Flex>
