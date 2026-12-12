@@ -4,7 +4,7 @@ const person = {
 	get name() {
 		return `${this.firstName} ${this.lastName}`;
 	},
-	role: "Cognitive Scientist, Engineer, Author",
+	role: "Cognitive Scientist, Engineer & Author",
 	avatar: "/images/Danii-Oliver-AI-Consultant.png",
 	location: "America/Chicago", // IANA time zone identifier
 	languages: ["English"], // Spoken languages only
@@ -437,8 +437,9 @@ const casestudies = {
 
 const ventures = {
 	label: "Ventures",
-	title: "Venture Journey pain points, action and successes",
-	description: `Read about ${person.name}'s venture journeys`,
+    title: "Ventures & Body of Work",
+    description: `Explore ${person.name}'s organizations, enterprises, technologies, methodologies, publications, historical archives and contributions to community development.`,
+
 	// Create new venture posts by adding a new .mdx file to app/ventures/endeavors
 	// All posts will be listed on the /ventures route
 };
