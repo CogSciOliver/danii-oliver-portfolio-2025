@@ -39,9 +39,9 @@ export const Footer = () => {
 						/ Learn more about{" "}
 						<SmartLink
 							style={{ marginLeft: "-0.125rem" }}
-							href="https://chivaapp.com"
+							href="https://choosechiva.com"
 						>
-							Chi'Va Mental Performance
+							ChiVa Mental Performance
 						</SmartLink>
 						Product Services.
 					</Text>

@@ -4,7 +4,7 @@ const person = {
 	get name() {
 		return `${this.firstName} ${this.lastName}`;
 	},
-	role: "Cognitive Scientist | Engineer | Author",
+	role: "Cognitive Scientist, Engineer, Author",
 	avatar: "/images/Danii-Oliver-AI-Consultant.png",
 	location: "America/Chicago", // IANA time zone identifier
 	languages: ["English"], // Spoken languages only

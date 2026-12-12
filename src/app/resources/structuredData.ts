@@ -226,7 +226,7 @@ export const methodologyEntities: SemanticEntity[] = [
     "@type": "WebApplication",
     "@id": entityIds.chiva,
     name: "ChiVa",
-    alternateName: ["Chi'Va", "Chi’Va"],
+    alternateName: ["ChiVa", "Chi’Va"],
     url: "https://choosechiva.com",
     creator: ref(entityIds.person),
     applicationCategory: "LifestyleApplication",
