@@ -16,7 +16,8 @@ const routes = {
 	"/work": true,
 	"/casestudies": true,
 	"/ventures": true,
-	"/gallery": false,
+	"/gallery": true,
+	"/niyama": true,
 };
 
 // Enable password protection on selected routes
