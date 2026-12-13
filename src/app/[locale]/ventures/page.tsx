@@ -4,7 +4,7 @@ import { Mailchimp } from '@/components';
 import { siteOrigin, renderContent } from '@/app/resources';
 import { routing } from '@/i18n/routing';
 import JsonLd from '@/components/JsonLd';
-import { createGraph, entityIds, personEntity, ref, websiteEntity, organizationEntities, methodologyEntities, publicationEntities, historicalEntities, type SemanticEntity } from '@/app/resources/structuredData';
+import { createGraph, entityIds, personEntity, ref, websiteEntity, organizationEntities, methodologyEntities, publicationEntities, historicalEntities, serviceEntities, type SemanticEntity } from '@/app/resources/structuredData';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 import { Endeavors } from '@/components/ventures/Endeavors';
@@ -20,7 +20,10 @@ const directory = [
   { title: "Historical archives and independent press", entities: historicalEntities },
 ];
 
-const directoryEntities = directory.flatMap((section) => section.entities);
+const directoryEntities = [
+  ...directory.flatMap((section) => section.entities),
+  ...serviceEntities,
+];
 
 function EntityEntry({ entity }: { entity: SemanticEntity }) {
   const description = typeof entity.description === "string" ? entity.description : undefined;
@@ -38,10 +41,22 @@ function EntityEntry({ entity }: { entity: SemanticEntity }) {
       {author && <Text variant="body-default-s">Author: {personEntity.name}</Text>}
       {typeof entity.foundingDate === "string" && <Text variant="body-default-s">Founded: {entity.foundingDate}</Text>}
       {entity["@id"] === entityIds.marketReader && <Text variant="body-default-s">Professional experience: Chief Product Officer.</Text>}
-      {entity["@id"] === entityIds.lifeCyclesYoga && <Text variant="body-default-s">Part of Energy Plane; in development.</Text>}
+      {entity["@id"] === entityIds.lifeCyclesYoga && <Text variant="body-default-s">Part of Energy Plane.</Text>}
       {typeof entity.slogan === "string" && <Text variant="body-default-s">{entity.slogan}</Text>}
       {url && <a href={url}>Visit {entity.name}</a>}
       {links.map((link) => <a key={link} href={link}>{new URL(link).hostname}</a>)}
+      {entity["@id"] === entityIds.lifeCyclesYoga && (
+        <Flex direction="column" gap="12" fillWidth>
+          <Heading as="h4" variant="heading-strong-m">Yoga classes and offerings</Heading>
+          <Text variant="body-default-m">Contact me to inquire about these Life Cycles Yoga offerings.</Text>
+          <ul>
+            {serviceEntities.filter((service) =>
+              (service.provider as { "@id"?: string } | undefined)?.["@id"] === entityIds.lifeCyclesYoga
+            ).map((service) => <li key={service["@id"]}>{service.name}</li>)}
+          </ul>
+          <a href="mailto:productdesign@daniioliver.com?subject=Life%20Cycles%20Yoga%20Inquiry">Inquire about Life Cycles Yoga</a>
+        </Flex>
+      )}
     </Flex>
   );
 }

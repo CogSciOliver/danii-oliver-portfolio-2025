@@ -213,7 +213,7 @@ export const organizationEntities: SemanticEntity[] = [
     slogan:
       "Yoga does not change your body. It makes you feel good in your body.",
     description:
-      "A developing yoga and energy practice enterprise supporting physical, emotional and personal well-being throughout the human life cycle.",
+      "A yoga and energy practice enterprise supporting physical, emotional and personal well-being throughout the human life cycle.",
   },
 ];
 
@@ -269,9 +269,8 @@ export const methodologyEntities: SemanticEntity[] = [
 // Life Cycles Yoga services
 // --------------------------------------------------
 
-// These records represent planned offerings.
-// Include them in rendered JSON-LD only when the
-// corresponding offerings are publicly documented.
+// Public offerings available for inquiry through daniioliver.com.
+// Schedules, pricing and booking details are not yet specified.
 
 export const serviceEntities: SemanticEntity[] = [
   {
