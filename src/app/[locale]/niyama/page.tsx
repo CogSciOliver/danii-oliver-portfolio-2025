@@ -17,7 +17,7 @@ export default function NiyamaPage() {
         position: "fixed",
         inset: 0,
         zIndex: 9999,
-        backgroundColor: "#ffffff",
+        backgroundColor: "transparent",
         height: "100dvh",
       }}
     >
