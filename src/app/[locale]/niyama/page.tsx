@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -12,37 +13,26 @@ export const metadata: Metadata = {
 export default function NiyamaPage() {
   return (
     <main
-      style={{
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "24px",
-        padding: "48px 24px",
-        textAlign: "center",
-      }}
-    >
-      <h1>स्वाध्याय</h1>
-      <h2>Evidence of My Discipline</h2>
-
-      <p>Daily practice, self-study and reflection.</p>
-
-      <a
-        href="https://tally.so/r/RWz8e9"
-        target="_blank"
-        rel="noopener noreferrer"
         style={{
-          backgroundColor: "#ffffff",
-          color: "#111111",
-          padding: "16px 32px",
-          borderRadius: "12px",
-          fontWeight: 600,
-          textDecoration: "none",
+            position: "fixed",
+            inset: 0,
+            bottom: "calc(120px + env(safe-area-inset-bottom, 0px))",
+            zIndex: 9999,
         }}
-      >
-        Record My Practice
-      </a>
+    >
+      <iframe
+        src="https://tally.so/r/RWz8e9?transparentBackground=1"
+        title="स्वाध्याय Danii Oliver Niyama"
+        style={{
+          width: "100%",
+          height: "100%",
+          border: 0,
+          display: "block",
+        }}
+      />
+      <div>
+
+      </div>
     </main>
   );
 }
