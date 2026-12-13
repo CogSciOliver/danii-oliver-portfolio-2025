@@ -14,12 +14,12 @@ export default function NiyamaPage() {
   return (
     <main
       style={{
-        color: "#ffffff",
         position: "fixed",
         inset: 0,
         zIndex: 9999,
         backgroundColor: "transparent",
         height: "100dvh",
+        marginBottom: "20px",
       }}
     >
       <iframe
