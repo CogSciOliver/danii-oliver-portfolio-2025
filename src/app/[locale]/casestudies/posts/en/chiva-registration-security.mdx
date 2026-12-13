@@ -1,18 +1,18 @@
 ---
-title: "Chi'Va Guided Sessions User Registration & Subscription Flow"
+title: "ChiVa Guided Sessions User Registration & Subscription Flow"
 publishedAt: "2025-03-12"
 image: "/images/gallery/project-chiva-02.jpg"
-summary: "Enhancing Chi'Va's User Authentication & Subscription Management."
+summary: "Enhancing ChiVa's User Authentication & Subscription Management."
 tag: "Case Study, Security, Registration, Frictionless"
 ---
 
-# UX Case Study Optimizing Chi'Va's Registration Flow & Data Security
+# UX Case Study Optimizing ChiVa's Registration Flow & Data Security
 
 ## Overview
-Chi'Va offers an intuitive registration and subscription process architected to guide users through two distinct sign-up journeys. However, usability and security challenges arose in handling database type selection, user session persistence, and seamless redirection to Stripe Checkout. Our objective was to streamline user onboarding while enhancing data security by preventing sensitive user information from being exposed in URLs.
+ChiVa offers an intuitive registration and subscription process architected to guide users through two distinct sign-up journeys. However, usability and security challenges arose in handling database type selection, user session persistence, and seamless redirection to Stripe Checkout. Our objective was to streamline user onboarding while enhancing data security by preventing sensitive user information from being exposed in URLs.
 
 ##  Problem Statement
-Chi'Va's registration flow had two pathways, but both contained usability and security issues.
+ChiVa's registration flow had two pathways, but both contained usability and security issues.
 
 ### 1. selectReg Flow (Plan First &rarr; Register  &rarr; Checkout)
 Expected Flow
@@ -100,7 +100,7 @@ Before our improvements, user emails and sensitive session data were passed in U
 3. Use `getUser()` in a secure server action (`getUserInfo()`) instead of exposing email in the frontend.
 4. Redirect users efficiently by maintaining `registrationFlow` state properly.
 
-With these fixes, Chi'Va now has a secure, user-friendly onboarding experience.  
+With these fixes, ChiVa now has a secure, user-friendly onboarding experience.  
  New users can register, subscribe, and access their dashboard without errors or security risks.   
 
 ### Next Steps
@@ -108,4 +108,4 @@ With these fixes, Chi'Va now has a secure, user-friendly onboarding experience.
 - Store additional security logs for user session validation.
 - Optimize checkout session recovery in case of payment failures.
 
-Chi'Va's registration and payment experience is now both frictionless and secure. 
+ChiVa's registration and payment experience is now both frictionless and secure. 

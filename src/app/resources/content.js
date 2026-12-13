@@ -1,15 +1,13 @@
-import { InlineCode } from "@/once-ui/components";
-
 const person = {
 	firstName: "Danii",
 	lastName: "Oliver",
 	get name() {
 		return `${this.firstName} ${this.lastName}`;
 	},
-	role: "Cognitive Scientist | Engineer | Author",
+	role: "Cognitive Scientist, Engineer & Author",
 	avatar: "/images/Danii-Oliver-AI-Consultant.png",
-	location: "America/New York/Texas", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-	languages: ["LLMOps", "AI", "Strategy", "Leadership", "Product Innovation"], // optional: Leave the array empty if you don't want to display languages
+	location: "America/Chicago", // IANA time zone identifier
+	languages: ["English"], // Spoken languages only
 };
 
 const newsletter = {
@@ -45,9 +43,9 @@ const social = [
 
 const home = {
 	label: "Home",
-	title: `${person.name}'s Bio`,
-	description: `Demonstrating leadership in ${person.role} Leadership.`,
-	headline: <>Cognitive Scientist | Engineer | Author</>,
+	title: `${person.name} | ${person.role}`,
+	description: "Danii Oliver is a cognitive scientist, engineer and author exploring human cognition, natural learning, agency and systems through research, authorship, engineering and methodology development.",
+	headline: <>{person.role}</>,
 	subline: (
 		<>
 			My work explores human cognition, natural learning, agency and the systems through which we experience and navigate life. Drawing from philosophy, anthropology, linguistics, neuroscience and software engineering, I examine how humans learn, adapt, create and exercise autonomy.
@@ -61,7 +59,7 @@ const home = {
 const about = {
 	label: "About",
 	title: `About ${person.name}`,
-	description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+	description: `About ${person.name}, cognitive scientist, engineer and author. Explore their research, writing, engineering, enterprises and international speaking engagements.`,
 	tableOfContent: {
 		display: true,
 		subItems: false,
@@ -94,86 +92,71 @@ const about = {
 				entire communities.
 				<br />
 				<br />
-				Now I’m entering the next stage: engaging capital tools like
-				corporate venture capital, SAFEs, and convertible notes to
-				accelerate scale and impact. I am a founder fluent across
-				industries. That has been my grit, my resilience, and my
-				strategy: connecting departments, industries, and audiences to
-				capture emerging market opportunities and drive growth.
-				<br />
-				<i>
-					I align stakeholders around clarity and execution, turning
-					complexity into systems that work.
-				</i>
+				My current work explores human cognition, natural learning, agency
+				and the systems through which we experience and navigate life.
+				I share this work through research, authorship, engineering,
+				methodology development and speaking engagements with an
+				international audience.
 			</>
 		),
 	},
 	work: {
 		display: true, // set to false to hide this section
-		title: "AI Product Ventures",
+		title: "Work and Ventures",
 		experiences: [
 			{
-				company: "Chi’Va – AI-Guided Mental Performance Platform",
+				company: "ChiVa | Mental Performance Platform",
+				translationKey: "chiva",
 				timeframe: "2023 - Present",
 				role: "Entrepreneur, Founder",
 				achievements: [
 					<>
-						Chi'Va is a neuroscience-based SaaS platform that
-						delivers structured somatic and cognitive techniques for
-						emotional processing and mental performance enhancement
-						for high-performers.
-					</>,
-					<>Scope of Work:</>,
-					<>
-						Launched the full SaaS infrastructure using React /
-						Next.js, Node, Git, Vercel, and serverless AWS
+						ChiVa is a web-based application supporting structured bilateral
+						stimulation sessions, emotional processing and mental performance.
 					</>,
 					<>
-						Engineered AI-Agents utilizing Multi-Agent Pattern &
-						Planning Pattern for agentic protocol-driven session
-						flows based on neuroscience and somatic models
+						Built earlier versions of the SaaS infrastructure using React,
+						Next.js, Node, Git, Vercel and serverless AWS.
 					</>,
 					<>
-						Developed UX for user consent, onboarding, and
-						emotionally paced progression
+						Explored multi-agent and planning patterns in earlier AI-guided
+						implementations. The current application uses deterministic
+						session progression instead of an LLM agent.
 					</>,
 					<>
-						Created tools to track SUDs, VoC, and belief metrics
-						across sessions
+						Developed user consent, onboarding, emotionally paced progression,
+						bilateral support, reassessment and session closure.
 					</>,
 					<>
-						Ensured every interaction follows neuroscience
-						evidence-based protocols with no hallucination risk
+						Created tools to track SUDS, VOC and belief metrics across sessions.
 					</>,
 					<>
-						Chi'Va applies AI with precision to support real
-						outcomes that are measurable, repeatable, and grounded
-						in a structured mental and emotional performance
-						practice.
+						The current implementation uses TanStack Start, React, TypeScript,
+						Clerk and Neon Postgres.
 					</>,
 					<>
-						Impact: Chi'Va's first platform cohort has resulted in
-						an 80% increase in industry baseline user engagement and
-						90% reduction in service delivery costs.
+						Historical platform cohort results: an 80% increase in engagement
+						against the industry baseline and a 90% reduction in service
+						delivery costs, as recorded in the earlier portfolio.
 					</>,
 				],
 				images: [
 					// optional: leave the array empty if you don't want to display images
 					{
 						src: "/images/gallery/project-chiva-03.jpg",
-						alt: "Chi'Va EMDR Platform Marketing",
+						alt: "Earlier ChiVa platform marketing",
 						width: 16,
 						height: 9,
 					},
 					{
 						src: "/images/gallery/project-chiva-01.jpg",
-						alt: "Chi'Va EMDR Chat",
+						alt: "Earlier ChiVa session interface",
 						width: 16,
 						height: 9,
 					},
 					{
 						src: "/images/gallery/project-chiva-02.jpg",
-						alt: "Chi'Va Mental Performance Enhancement Session",
+						alt: "ChiVa mental performance session",
 						width: 16,
 						height: 9,
 					},
@@ -187,6 +170,7 @@ const about = {
 			},
 			{
 				company: "Market Reader",
+				translationKey: "marketReader",
 				timeframe: "2022 - 2023",
 				role: "Chief Product Officer",
 				achievements: [
@@ -233,6 +217,7 @@ const about = {
 			},
 			{
 				company: "House of Juice",
+				translationKey: "houseOfJuice",
 				timeframe: "2014 - 2019",
 				role: "Entrepreneur | Founder",
 				achievements: [
@@ -284,7 +269,7 @@ const about = {
 					},
 					{
 						src: "/videos/hoj-zip-recruiter.gif",
-						alt: "Market Reader Project",
+						alt: "House of Juice ZipRecruiter activation",
 						width: 16,
 						height: 9,
 					},
@@ -292,6 +277,7 @@ const about = {
 			},
 			{
 				company: "Quantum Innovation Advisors",
+				translationKey: "quantumInnovation",
 				timeframe: "2010 - 2024",
 				role: "Founder & Managing Member",
 				achievements: [
@@ -335,25 +321,25 @@ const about = {
 				images: [
 					{
 						src: "/images/gallery/project-iso-03.jpg",
-						alt: "Market Reader Project",
+						alt: "Disney Inside Out Times Square promotions",
 						width: 16,
 						height: 9,
 					},
 					{
 						src: "/images/gallery/project-usd-01.jpg",
-						alt: "Market Reader Project",
+						alt: "Unschool Discoveries virtual reality project",
 						width: 16,
 						height: 9,
 					},
 					{
 						src: "/images/gallery/project-nyt-01.jpg",
-						alt: "Market Reader Project",
+						alt: "New York Times digital transformation project",
 						width: 16,
 						height: 9,
 					},
 					{
 						src: "/images/gallery/project-pch-01.jpg",
-						alt: "Market Reader Project",
+						alt: "Publishers Clearing House project",
 						width: 16,
 						height: 9,
 					},
@@ -366,7 +352,8 @@ const about = {
 		title: "Studies",
 		institutions: [
 			{
-				name: "Harvardx",
+				name: "HarvardX",
+				translationKey: "harvardx",
 				description: (
 					<>
 						Studying for: Professional Certificate in Leading in a
@@ -380,6 +367,7 @@ const about = {
 			},
 			{
 				name: "AWS",
+				translationKey: "aws",
 				description: (
 					<>
 						Studying for AI / ML, Cloud Engineering & Solutions
@@ -389,14 +377,17 @@ const about = {
 			},
 			{
 				name: "Section School",
+				translationKey: "sectionSchool",
 				description: <>Studied AI, strategy & leadership.</>,
 			},
 			{
 				name: "NYU",
+				translationKey: "nyu",
 				description: <>Studied ITP, OOP, 3D, Operational Management.</>,
 			},
 			{
 				name: "City University of New York",
+				translationKey: "cuny",
 				description: (
 					<>
 						Studied HCI software engineering, business & digital
@@ -407,41 +398,27 @@ const about = {
 		],
 	},
 	technical: {
-		display: true, // set to false to hide this section
-		title: "Strategic Technical Fluency",
+		display: true,
+		title: "Technical and Operational Capabilities",
 		skills: [
 			{
+				translationKey: "engineering",
 				title: "Full Stack Engineering, Cloud, React, Next, Node & Python",
 				description: (
 					<>
-						Building next gen apps with AWS, Python, AI, Hugging
-						Face, OpenAI, Next JS, Supabase, Postgres.
+						Engineering web applications and software systems using React,
+						Next.js, TanStack, TypeScript, Node.js, Python and PostgreSQL.
 					</>
 				),
 				images: [],
 			},
-		],
-		title: "Operational Capabilities",
-		skills: [
 			{
-				title: "Full Stack Engineering, Cloud, React, Next, Node & Python",
+				translationKey: "crossFunctionalExecution",
+				title: "Cross-Functional Execution",
 				description: (
 					<>
-						Building next gen apps with AWS, Python, AI, Hugging
-						Face, OpenAI, Next JS, Supabase, Postgres.
-					</>
-				),
-				images: [],
-			},
-		],
-		title: "Cross-Functional Execution",
-		skills: [
-			{
-				title: "The bridge between tech, design, product, and business",
-				description: (
-					<>
-						Building next gen apps with AWS, Python, AI, Hugging
-						Face, OpenAI, Next JS, Supabase, Postgres.
+						The bridge between technology, design, product and business,
+						applying systems thinking to technical and operational problems.
 					</>
 				),
 				images: [],
@@ -460,8 +437,9 @@ const casestudies = {
 
 const ventures = {
 	label: "Ventures",
-	title: "Venture Journey pain points, action and successes",
-	description: `Read about ${person.name}'s venture journeys`,
+    title: "Ventures & Body of Work",
+    description: `Explore ${person.name}'s organizations, enterprises, technologies, methodologies, publications, historical archives and contributions to community development.`,
+
 	// Create new venture posts by adding a new .mdx file to app/ventures/endeavors
 	// All posts will be listed on the /ventures route
 };
@@ -482,7 +460,7 @@ const gallery = {
 	images: [
 		{
 			src: "/images/gallery/project-chiva-01.jpg",
-			alt: "Chi'Va Mental Performance Enhancement Support",
+			alt: "ChiVa mental performance support",
 			orientation: "horizontal",
 		},
 		{
@@ -548,7 +526,7 @@ const gallery = {
 		{
 			src: "/images/gallery/project-sdz-04.jpg",
 			alt: "image",
-			orientation: "project",
+			orientation: "horizontal",
 		},
 		{
 			src: "/images/gallery/project-sdz-05.jpg",
@@ -563,7 +541,7 @@ const gallery = {
 		{
 			src: "/images/gallery/project-sdz-06.jpg",
 			alt: "image",
-			orientation: "project",
+			orientation: "vertical",
 		},
 		{
 			src: "/images/gallery/project-wire-01.jpg",

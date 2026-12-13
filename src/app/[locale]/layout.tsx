@@ -4,7 +4,7 @@ import "@/once-ui/tokens/index.scss";
 import classNames from 'classnames';
 
 import { Footer, Header, RouteGuard } from "@/components";
-import { baseURL, effects, style } from '@/app/resources'
+import { siteOrigin, effects, style } from '@/app/resources'
 
 import { Inter } from 'next/font/google'
 import { Source_Code_Pro } from 'next/font/google';
@@ -20,19 +20,20 @@ export async function generateMetadata(
 	{ params: { locale }}: { params: { locale: string }}
 ) {
 
+	unstable_setRequestLocale(locale);
 	const t = await getTranslations();
 	const { person, home } = renderContent(t);
 
 	return {
-		metadataBase: new URL(`https://${baseURL}/${locale}`),
+		metadataBase: new URL(siteOrigin),
 		title: home.title,
 		description: home.description,
 		openGraph: {
-			title: `${person.firstName}'s Portfolio`,
-			description: 'Portfolio website showcasing my work.',
-			url: baseURL,
-			siteName: `${person.firstName}'s Portfolio`,
-			locale: 'en_US',
+			title: home.title,
+			description: home.description,
+			url: siteOrigin,
+			siteName: person.name,
+			locale: locale === 'en' ? 'en_US' : locale.replace(/-/g, '_'),
 			type: 'website',
 		},
 		robots: {
@@ -92,7 +93,7 @@ export default async function RootLayout({
 	return (
 		<NextIntlClientProvider messages={messages}>
 			<Flex
-				as="html" lang="en"
+				as="html" lang={locale}
 				background="page"
 				data-neutral={style.neutral} data-brand={style.brand} data-accent={style.accent}
 				data-solid={style.solid} data-solid-style={style.solidStyle}

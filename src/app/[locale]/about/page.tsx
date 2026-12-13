@@ -9,31 +9,40 @@ import {
 	Tag,
 	Text,
 } from "@/once-ui/components";
-import { baseURL, renderContent } from "@/app/resources";
+import { siteOrigin, renderContent } from "@/app/resources";
+import { routing } from "@/i18n/routing";
+import JsonLd from "@/components/JsonLd";
+import { createGraph, entityIds, personEntity, ref, websiteEntity } from "@/app/resources/structuredData";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
 import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
+
+const aboutUrl = (locale: string) =>
+	`${siteOrigin}${locale === routing.defaultLocale ? "" : `/${locale}`}/about`;
 
 export async function generateMetadata({
 	params: { locale },
 }: {
 	params: { locale: string };
 }) {
+	unstable_setRequestLocale(locale);
 	const t = await getTranslations();
-	const { person, about, social } = renderContent(t);
+	const { about } = renderContent(t);
 	const title = about.title;
 	const description = about.description;
-	const ogImage = `https://${baseURL}/og?title=${encodeURIComponent(title)}`;
+	const ogImage = `${siteOrigin}/og?title=${encodeURIComponent(title)}`;
+	const canonical = aboutUrl(locale);
 
 	return {
 		title,
 		description,
+		alternates: { canonical },
 		openGraph: {
 			title,
 			description,
 			type: "website",
-			url: `https://${baseURL}/${locale}/about`,
+			url: canonical,
 			images: [
 				{
 					url: ogImage,
@@ -90,31 +99,18 @@ export default function About({
 			maxWidth="m"
 			direction="column"
 		>
-			<script
-				type="application/ld+json"
-				suppressHydrationWarning
-				dangerouslySetInnerHTML={{
-					__html: JSON.stringify({
-						"@context": "https://schema.org",
-						"@type": "Person",
-						name: person.name,
-						jobTitle: person.role,
-						description: about.intro.description,
-						url: `https://${baseURL}/about`,
-						image: `${baseURL}/images/${person.avatar}`,
-						sameAs: social
-							.filter(
-								(item) =>
-									item.link &&
-									!item.link.startsWith("mailto:"),
-							) // Filter out empty links and email links
-							.map((item) => item.link),
-						worksFor: {
-							"@type": "Organization",
-							name: about.work.experiences[0].company || "",
-						},
-					}),
-				}}
+			<JsonLd
+				data={createGraph(personEntity, websiteEntity, {
+					"@type": "ProfilePage",
+					"@id": `${aboutUrl(locale)}#webpage`,
+					name: about.title,
+					description: about.description,
+					url: aboutUrl(locale),
+					inLanguage: locale,
+					mainEntity: ref(entityIds.person),
+					isPartOf: ref(entityIds.website),
+					publisher: ref(entityIds.person),
+				})}
 			/>
 			{about.tableOfContent.display && (
 				<Flex

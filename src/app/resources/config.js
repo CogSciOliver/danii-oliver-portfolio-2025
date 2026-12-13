@@ -1,4 +1,5 @@
 const baseURL = "daniioliver.com";
+const siteOrigin = `https://${baseURL}`;
 
 // Enable localization
 const i18n = false;
@@ -82,6 +83,7 @@ export {
 	display,
 	mailchimp,
 	baseURL,
+	siteOrigin,
 	i18n,
 	i18nOptions,
 };
