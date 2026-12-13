@@ -19,7 +19,7 @@ export default function NiyamaPage() {
         zIndex: 9999,
         backgroundColor: "rgba(255, 255, 255, 0.2);",
         height: "100dvh",
-        marginBottom: "20px",
+        bottom: "calc(80px + env(safe-area-inset-bottom, 0px))",
       }}
     >
       <iframe
