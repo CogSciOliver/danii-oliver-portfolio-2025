@@ -14,6 +14,7 @@ export default function NiyamaPage() {
   return (
     <main
       style={{
+        color: "#ffffff",
         position: "fixed",
         inset: 0,
         zIndex: 9999,
@@ -31,6 +32,9 @@ export default function NiyamaPage() {
           display: "block",
         }}
       />
+      <div>
+
+      </div>
     </main>
   );
 }
