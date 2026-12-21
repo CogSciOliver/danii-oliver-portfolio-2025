@@ -16,6 +16,7 @@ const routes = {
 	"/work": true,
 	"/casestudies": true,
 	"/ventures": true,
+	"/media": true,
 	"/gallery": true,
 	"/niyama": true,
 };

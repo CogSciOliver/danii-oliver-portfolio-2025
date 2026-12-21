@@ -2,7 +2,7 @@ import { Flex, Heading, Text } from '@/once-ui/components';
 import { Mailchimp } from '@/components';
 
 import { siteOrigin, renderContent } from '@/app/resources';
-import { routing } from '@/i18n/routing';
+import { Link, routing } from '@/i18n/routing';
 import JsonLd from '@/components/JsonLd';
 import { createGraph, entityIds, personEntity, ref, websiteEntity, organizationEntities, methodologyEntities, publicationEntities, historicalEntities, serviceEntities, type SemanticEntity } from '@/app/resources/structuredData';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
@@ -131,6 +131,9 @@ export default function Ventures(
               {directory.map((section) => (
                 <Flex key={section.title} direction="column" gap="l" fillWidth>
                   <Heading as="h2" variant="display-strong-s">{section.title}</Heading>
+                  {section.title === "Historical archives and independent press" && (
+                    <Link href="/media">Explore the full media archive and speaking inquiries</Link>
+                  )}
                   {section.entities.map((entity) => <EntityEntry key={entity["@id"]} entity={entity} />)}
                 </Flex>
               ))}

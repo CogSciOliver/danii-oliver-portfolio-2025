@@ -382,7 +382,7 @@ export const publicationEntities: SemanticEntity[] = [
 // Historical archives and independent press
 // --------------------------------------------------
 
-export const historicalEntities: SemanticEntity[] = [
+const historicalArchiveEntities: SemanticEntity[] = [
   {
     "@type": "CreativeWork",
     "@id": `${siteOrigin}/#archive-house-of-juice`,
@@ -404,9 +404,27 @@ export const historicalEntities: SemanticEntity[] = [
     url: "https://daniioliver.tumblr.com/",
     about: ref(entityIds.person),
   },
+];
+
+export const mediaEntities: SemanticEntity[] = [
+  {
+    "@type": "Review",
+    "@id": `${siteOrigin}/#press-quotable-books-unschool-discoveries`,
+    name: "Review of Unschool Discoveries: Venturing into the Unknown",
+    url: "https://quotablebooks.reviews/2024/08/01/review-of-unschool-discoveries-venturing-into-the-unknown-written-by-danii-oliver-and-ivy-braithwaite-illustrated-by-danii-oliver/",
+    datePublished: "2024-08-01",
+    genre: "Book reviews",
+    description: "Independent review of the illustrated book by Danii Oliver and Ivy Braithwaite, illustrated by Danii Oliver.",
+    author: { "@type": "Organization", name: "Quotable Books Reviews" },
+    publisher: { "@type": "Organization", name: "Quotable Books Reviews", url: "https://quotablebooks.reviews/" },
+    reviewRating: { "@type": "Rating", ratingValue: 4, bestRating: 5 },
+    itemReviewed: { "@type": "Book", name: "Unschool Discoveries: Venturing into the Unknown", isPartOf: ref(entityIds.unschoolDiscoveries) },
+    about: [ref(entityIds.person), ref(entityIds.unschoolDiscoveries)],
+  },
   {
     "@type": "Article",
     "@id": `${siteOrigin}/#press-time-out`,
+    genre: "Press and news coverage",
     name: "Time Out New York Coverage",
     url: "https://www.timeout.com/newyork/things-to-do/get-to-know-immigrants-who-are-putting-their-stamps-on-nyc",
     about: [
@@ -417,6 +435,7 @@ export const historicalEntities: SemanticEntity[] = [
   {
     "@type": "Article",
     "@id": `${siteOrigin}/#press-vinepair`,
+    genre: "Interviews",
     name: "VinePair Interview with Danii Oliver",
     url: "https://vinepair.com/articles/lucky-sevens-danii-oliver-brooklyn-island/",
     about: [
@@ -427,6 +446,7 @@ export const historicalEntities: SemanticEntity[] = [
   {
     "@type": "Article",
     "@id": `${siteOrigin}/#press-baos`,
+    genre: "Interviews and podcasts",
     name: "BAOS Craft Beer Industry Interview",
     url: "https://www.baospodcast.com/blog/thenewnow-continues-conversations-with-the-leaders-of-diversity-in-craft-beer-part-ii",
     about: [ref(entityIds.person), ref(entityIds.beersgiving)],
@@ -434,6 +454,7 @@ export const historicalEntities: SemanticEntity[] = [
   {
     "@type": "Article",
     "@id": `${siteOrigin}/#press-beersgiving-craftbeer`,
+    genre: "Press and news coverage",
     name: "Beersgiving and Military Family Appreciation",
     url: "https://www.craftbeer.com/news/brewery-news/annual-beersgiving-event-plans-to-create-joy-while-honoring-military-families-this-holiday-season",
     datePublished: "2019-11-21",
@@ -442,6 +463,7 @@ export const historicalEntities: SemanticEntity[] = [
   {
     "@type": "Article",
     "@id": `${siteOrigin}/#press-beersgiving-grant`,
+    genre: "Press and news coverage",
     name: "Brewers Association 2020 Diversity and Inclusion Event Grant Recipients",
     url: "https://www.brewbound.com/news/brewers-association-announces-2020-diversity-and-inclusion-event-grant-recipients",
     about: ref(entityIds.beersgiving),
@@ -449,6 +471,7 @@ export const historicalEntities: SemanticEntity[] = [
   {
     "@type": "Article",
     "@id": `${siteOrigin}/#press-lager-and-listen`,
+    genre: "Press and news coverage",
     name: "Lager and Listen Series Amplify Call for Diversity and Inclusion in Craft Beer",
     url: "https://www.cuisinenoir.com/lager-and-listen-diversity-craft-beer/",
     datePublished: "2021-05-17",
@@ -457,6 +480,7 @@ export const historicalEntities: SemanticEntity[] = [
   {
     "@type": "Article",
     "@id": `${siteOrigin}/#press-craftbeer-grant-2020`,
+    genre: "Press and news coverage",
     name: "Brewers Association Announces 2020 Diversity and Inclusion Event Grant Recipients",
     url: "https://www.craftbeer.com/editors-picks/brewers-association-announces-2020-diversity-and-inclusion-event-grant-recipients",
     datePublished: "2020-03-03",
@@ -468,6 +492,9 @@ export const historicalEntities: SemanticEntity[] = [
     about: ref(entityIds.beersgiving),
   },
 ];
+
+// Keep the Ventures directory and the Media page backed by the same records.
+export const historicalEntities = [...historicalArchiveEntities, ...mediaEntities];
 
 // --------------------------------------------------
 // Central entity registry
