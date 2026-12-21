@@ -169,6 +169,37 @@ export default function Home({
             </Text>
           </RevealFx>
 
+          <Flex
+            as="figure"
+            direction="column"
+            gap="8"
+            fillWidth
+            margin="0"
+            marginBottom="m"
+            padding="m"
+            background="surface"
+            border="brand-medium"
+            borderStyle="solid-1"
+            radius="m"
+          >
+            <Text
+              as="blockquote"
+              margin="0"
+              wrap="balance"
+              onBackground="neutral-strong"
+              variant="heading-strong-xl"
+            >
+              “Technology is an extension of human agency, not a replacement for it.”
+            </Text>
+            <Text
+              as="figcaption"
+              onBackground="brand-medium"
+              variant="body-default-m"
+            >
+              — Danii Oliver
+            </Text>
+          </Flex>
+
           <RevealFx
             translateY="12"
             delay={0.4}
